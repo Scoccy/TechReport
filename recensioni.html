@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recensioni — TechReport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📰</text></svg>">
+</head>
+<body>
+    <div class="site" id="site" aria-live="polite">
+        <header>
+            <div class="branding">
+                <a href="index.html" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:12px">
+                    <div class="logo" aria-hidden="true">
+                        <img src="logo.png" width="45" height="45" loading="lazy">
+                    </div>
+                    <div>
+                        <div class="site-title">TechReport</div>
+                        <div class="site-sub">Notizie su tecnologia e innovazione</div>
+                    </div>
+                </a>
+            </div>
+
+            <nav aria-label="Menu principale">
+                <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="nav-links">
+                    <span></span><span></span><span></span>
+                </button>
+
+                <div class="nav-links" id="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="tech.html">Tech</a>
+                    <a href="startup.html">Startups</a>
+                    <a href="recensioni.html" style="background:var(--glass);font-weight:700">Recensioni</a>
+                </div>
+
+                <div style="display:flex;align-items:center;gap:8px;margin-left:12px">
+                    <button class="btn ghost" id="theme-toggle" aria-pressed="false">Tema</button>
+                    <a class="btn" href="#contact">Contatti</a>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <section class="feed" id="feed" aria-label="Recensioni prodotti">
+                <!-- Articles injected by JavaScript -->
+            </section>
+
+            <aside aria-label="Barra laterale">
+                <div class="widget">
+                    <h4>Recensioni in primo piano</h4>
+                    <p style="font-size:14px;color:var(--muted);margin:0">Test approfonditi sui prodotti tech più interessanti.</p>
+                </div>
+
+                <div class="widget">
+                    <h4>Top prodotti 2025</h4>
+                    <ul style="padding-left:14px;margin:0;list-style:disc;color:var(--muted)">
+                        <li>Cuffie wireless</li>
+                        <li>Smartphone flagship</li>
+                        <li>Laptop per lavoro</li>
+                        <li>Dispositivi smart home</li>
+                    </ul>
+                </div>
+
+                
+            </aside>
+        </main>
+
+        <footer>
+            <div>© <span id="year"></span> TechReport — tutti i diritti riservati</div>
+            <div>Contatti: <a href="mailto:info@techreport.it">info@techreport.it</a></div>
+        </footer>
+    </div>
+
+    <script>
+        const reviewArticles = [
+            {
+                id: 3,
+                title: 'Guida alle migliori cuffie wireless 2025',
+                excerpt: 'Abbiamo testato le cuffie top: durata, qualità e rapporto qualità/prezzo.',
+                date: '2025-09-12',
+                tag: 'Audio',
+                img: 'https://images.unsplash.com/photo-1625245488600-f03fef636a3c?q=80&w=1200&auto=format&fit=crop&crop=top'
+            },
+        ];
+
+        function formatDate(iso){
+            const d = new Date(iso);
+            return d.toLocaleDateString('it-IT', {year:'numeric',month:'short',day:'numeric'});
+        }
+
+        const feed = document.getElementById('feed');
+        reviewArticles.forEach((a, idx) => {
+            const art = document.createElement('article');
+            art.className = 'article';
+            art.innerHTML = `
+                <img src="${a.img}" alt="Immagine articolo: ${a.title}" loading="lazy">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+                    <div class="tag">${a.tag}</div>
+                    <div class="meta">${formatDate(a.date)}</div>
+                </div>
+                <h3>${a.title}</h3>
+                <p>${a.excerpt}</p>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+                    <a href="articolo.html?id=${a.id}" class="btn">Leggi</a>
+                    <div style="font-size:13px;color:var(--muted)">5 min</div>
+                </div>
+            `;
+            feed.appendChild(art);
+            setTimeout(() => art.classList.add('visible'), 120 * idx);
+        });
+
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        hamburger.addEventListener('click', () => {
+            const expanded = hamburger.getAttribute('aria-expanded') === 'true';
+            hamburger.setAttribute('aria-expanded', String(!expanded));
+            navLinks.style.display = expanded ? 'none' : 'flex';
+        });
+
+        const themeToggle = document.getElementById('theme-toggle');
+        function applyTheme(t){
+            if(t === 'light'){
+                document.documentElement.setAttribute('data-theme','light');
+                themeToggle.textContent = 'Chiaro';
+                themeToggle.setAttribute('aria-pressed','true');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                themeToggle.textContent = 'Scuro';
+                themeToggle.setAttribute('aria-pressed','false');
+            }
+        }
+        const saved = localStorage.getItem('tv_theme') || 'dark';
+        applyTheme(saved === 'light' ? 'light' : 'dark');
+        themeToggle.addEventListener('click', () => {
+            const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            const next = isLight ? 'dark' : 'light';
+            applyTheme(next);
+            localStorage.setItem('tv_theme', next);
+        });
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

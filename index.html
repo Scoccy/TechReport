@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TechReport — Giornale Digitale</title>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet" />
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📰</text></svg>">
+</head>
+<body>
+  <div class="site" id="site">
+    <!-- Header -->
+    <header>
+      <div class="branding">
+        <div class="logo">
+            <img src="img/logo.png" width="45" height="45">
+        </div>
+        <div>
+          <div class="site-title">TechReport</div>
+          <div class="site-sub">Notizie su tecnologia e innovazione</div>
+        </div>
+      </div>
+
+      <nav aria-label="Menu principale">
+        <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+
+        <div class="nav-links" id="nav-links">
+          <a href="index.html">Home</a>
+          <a href="tech.html">Tech</a>
+          <a href="startup.html">Startups</a>
+          <a href="recensioni.html">Recensioni</a>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;margin-left:12px">
+          <button class="btn ghost" id="theme-toggle" aria-pressed="false">Tema</button>
+          <a class="btn" href="#contact">Contatti</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main -->
+    <main>
+      <!-- Feed / Articoli -->
+      <section class="feed" id="feed" aria-label="Elenco articoli">
+        <!-- Articles will be injected with JavaScript -->
+      </section>
+
+      <!-- Sidebar / Aside -->
+      <aside aria-label="Barra laterale">
+        <div class="widget">
+          <h4>Iscriviti alla newsletter</h4>
+          <form id="newsletter">
+            <div class="field">
+              <label for="name">Nome</label>
+              <input id="name" name="name" type="text" placeholder="Mario Rossi" required />
+              <div class="error" id="err-name" aria-live="polite"></div>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="mario@email.it" required />
+              <div class="error" id="err-email" aria-live="polite"></div>
+            </div>
+            <div class="field">
+              <button class="btn" type="submit">Iscriviti</button>
+            </div>
+            <div id="newsletter-success" style="display:none;color:var(--accent);font-weight:700">Grazie! Verrai aggiornato sui nuovi contenuti.</div>
+          </form>
+        </div>
+
+        <div class="widget">
+          <h4>Notizie correlate</h4>
+          <ul id="related" style="padding-left:14px;margin:0;list-style:disc;color:var(--muted)">
+            <li>AI che scrive codice sempre meglio</li>
+            <li>Startup europee da tenere d'occhio</li>
+            <li>Recensioni top 2025</li>
+          </ul>
+        </div>
+
+        <div class="widget">
+          <h4>Seguici</h4>
+          <div class="socials">
+            <a href="#" aria-label="Facebook">
+              <img src="https://i.ibb.co/5xLjLpKY/images-removebg-preview.png", width="30", height="30" alt="Icona Facebook">
+            </a>
+            <a href="#" aria-label="X">
+              <img src ="https://i.ibb.co/ym0vkvfn/x-social-media-round-icon-removebg-preview.png", width="30", height="30" alt="Icona X">
+            </a>
+            <a href="#" aria-label="Instagram">
+              <img src="https://i.ibb.co/yFdCxNpw/icona-del-logo-vettoriale-di-instagram-logotipo-di-social-media-901408-392-removebg-preview.png", width="30", height="30" alt="Icona Instagram">
+            </a>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div>© <span id="year"></span> TechReport — tutti i diritti riservati</div>
+      <div>Contatti: <a href="mailto:info@techreport.it">info@techreport.it</a></div>
+    </footer>
+  </div>
+
+  <script>
+    // ==========================
+    // Dati finti per gli articoli
+    // ==========================
+    const articles = [
+      {
+        id: 1,
+        title: 'AI e creatività: quando le macchine aiutano gli artisti',
+        excerpt: 'Progetti recenti mostrano come strumenti AI possono accelerare il processo creativo senza sostituire l\'autore.',
+        date: '2025-12-08',
+        tag: 'AI',
+        img: 'https://images.unsplash.com/photo-1750365919878-2735d30fa3d8?q=80&w=1200&auto=format&fit=crop&crop=top'
+      },
+      {
+        id: 2,
+        title: 'Startup italiana raccoglie 10M€ per il suo chip edge',
+        excerpt: 'La startup X presenta un processore ultraleggero per dispositivi IoT con consumi bassissimi.',
+        date: '2025-11-28',
+        tag: 'Startups',
+        img: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop&crop=top'
+      },
+      {
+        id: 3,
+        title: 'Guida alle migliori cuffie wireless 2025',
+        excerpt: 'Abbiamo testato le cuffie top: durata, qualità e rapporto qualità/prezzo.',
+        date: '2025-11-12',
+        tag: 'Recensioni',
+        img: 'https://images.unsplash.com/photo-1625245488600-f03fef636a3c?q=80&w=1200&auto=format&fit=crop&crop=top'
+      },
+      {
+        id: 4,
+        title: 'Robotica domestica: cosa cambierà nei prossimi 5 anni',
+        excerpt: 'Dal bucato automatizzato agli assistenti casalinghi: ecco le tendenze della robotica consumer.',
+        date: '2025-10-30',
+        tag: 'Robotica',
+        img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1200&auto=format&fit=crop&crop=top'
+      },
+      {
+        id: 5,
+        title: 'Cybersecurity: aumento del 300% degli attacchi ransomware',
+        excerpt: 'Le aziende europee sono nel mirino: come proteggersi e quali strumenti adottare.',
+        date: '2025-10-13',
+        tag: 'Sicurezza',
+        img: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=1200&auto=format&fit=crop&crop=top'
+      },
+      {
+        id: 6,
+        title: 'Le migliori app open-source del 2025',
+        excerpt: 'Software gratuito, trasparente e potente: ecco le app da installare subito.',
+        date: '2025-10-01',
+        tag: 'Open Source',
+        img: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop&crop=top'
+      }
+    ];
+
+    // helper: format date
+    function formatDate(iso){
+      const d = new Date(iso);
+      return d.toLocaleDateString('it-IT', {year:'numeric',month:'short',day:'numeric'});
+    }
+
+    // Inserimento dinamico articoli
+    const feed = document.getElementById('feed');
+
+    function renderArticles(list){
+      feed.innerHTML = '';
+      list.forEach((a, idx) => {
+        const art = document.createElement('article');
+        art.className = 'article';
+        art.innerHTML = `
+          <img src="${a.img}" alt="Immagine articolo: ${a.title}" loading="lazy">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+            <div class="tag">${a.tag}</div>
+            <div class="meta">${formatDate(a.date)}</div>
+          </div>
+          <h3>${a.title}</h3>
+          <p>${a.excerpt}</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <a href="articolo.html?id=${a.id}" class="btn">Leggi</a>
+            <div style="font-size:13px;color:var(--muted)">5 min</div>
+          </div>
+        `;
+        feed.appendChild(art);
+
+        // Animazione di ingresso sequenziale
+        setTimeout(() => art.classList.add('visible'), 120 * idx);
+      });
+    }
+
+    // Eseguo il rendering iniziale
+    renderArticles(articles);
+
+    // ===== Hamburger menu =====
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => {
+      const expanded = hamburger.getAttribute('aria-expanded') === 'true';
+      hamburger.setAttribute('aria-expanded', String(!expanded));
+      if(navLinks.style.display === 'flex'){
+        navLinks.style.display = 'none';
+      } else {
+        navLinks.style.display = 'flex';
+      }
+    });
+
+    // ===== Form validation (newsletter) =====
+    const newsletter = document.getElementById('newsletter');
+    const errName = document.getElementById('err-name');
+    const errEmail = document.getElementById('err-email');
+    const success = document.getElementById('newsletter-success');
+
+    function validateEmail(email){
+      // semplice regex, sufficiente per la demo
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    newsletter.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = newsletter.name.value.trim();
+      const email = newsletter.email.value.trim();
+      let ok = true;
+      errName.textContent = '';
+      errEmail.textContent = '';
+
+      if(name.length < 2){ok = false; errName.textContent = 'Inserisci un nome valido (min 2 caratteri)';}
+      if(!validateEmail(email)){ok = false; errEmail.textContent = 'Inserisci una email valida';}
+
+      if(!ok) return;
+
+      // Simulazione di invio: qui si potrebbe fare fetch POST a un endpoint
+      success.style.display = 'block';
+      newsletter.reset();
+
+      // effetto: mostrare una notifica sintetica
+      setTimeout(()=> success.style.display='none', 2500);
+    });
+
+    // ===== Tema chiaro/scuro con localStorage (bonus) =====
+    const themeToggle = document.getElementById('theme-toggle');
+    const root = document.documentElement;
+    
+    function applyTheme(t){
+      if(t === 'light'){
+        document.documentElement.setAttribute('data-theme','light');
+        themeToggle.textContent = 'Chiaro';
+        themeToggle.setAttribute('aria-pressed','true');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        themeToggle.textContent = 'Scuro';
+        themeToggle.setAttribute('aria-pressed','false');
+      }
+    }
+
+    // Legge localStorage all'avvio
+    const saved = localStorage.getItem('tv_theme') || 'dark';
+    applyTheme(saved === 'light' ? 'light' : 'dark');
+
+    themeToggle.addEventListener('click', () => {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const next = isLight ? 'dark' : 'light';
+      applyTheme(next === 'light' ? 'light' : 'dark');
+      localStorage.setItem('tv_theme', next);
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Accessibility: close nav when resizing to desktop
+    window.addEventListener('resize', ()=>{
+      if(window.innerWidth >= 1024){
+        navLinks.style.display = '';
+        hamburger.setAttribute('aria-expanded','false');
+      }
+    });
+
+    // Extra: scroll animazione smooth per anchor links
+    document.documentElement.style.scrollBehavior = 'smooth';
+
+    // Note: tutte le immagini hanno attributo alt per accessibilità
+  </script>
+</body>
+</html>

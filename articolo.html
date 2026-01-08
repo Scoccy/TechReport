@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Articolo — TechReport</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet" />
+  
+  <style>
+    body{margin:0;font-family:Inter;background:#0f1724;color:white;padding:20px}
+    a{color:#3ddc84}
+    .container{max-width:800px;margin:auto}
+    img{width:100%;border-radius:10px;margin:16px 0}
+    .tag{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.1);font-weight:600;margin-bottom:10px}
+    h1{margin:0 0 10px}
+    .meta{color:#9fb0c8;margin-bottom:20px;font-size:14px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html">← Torna indietro</a>
+    <div id="article"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = Number(params.get('id'));
+
+    const articles = [
+      { id:1, title:'AI e creatività: quando le macchine aiutano gli artisti', date:'2025-11-01', tag:'AI',
+        img:'https://images.unsplash.com/photo-1750365919878-2735d30fa3d8?q=80&w=1200&auto=format&fit=crop&crop=top',
+        content:`<p>L'intelligenza artificiale sta diventando uno strumento fondamentale nel mondo creativo... (testo completo)</p>` },
+      { id:2, title:'Startup italiana raccoglie 10M€ per il suo chip edge', date:'2025-10-28', tag:'Startups',
+        img:'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop&crop=top',
+        content:`<p>La startup X ha sorpreso il mercato con una nuova tecnologia... (testo completo)</p>` },
+      { id:3, title:'Guida alle migliori cuffie wireless 2025', date:'2025-09-12', tag:'Recensioni',
+        img:'https://images.unsplash.com/photo-1625245488600-f03fef636a3c?q=80&w=1200&auto=format&fit=crop&crop=top',
+        content:`<p>Abbiamo provato i modelli più popolari del 2025... (testo completo)</p>` },
+      { id:4, title:'Robotica domestica: cosa cambierà nei prossimi 5 anni', date:'2025-08-22', tag:'Robotica',
+        img:'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1200&auto=format&fit=crop&crop=top',
+        content:`<p>I robot domestici stanno diventando sempre più comuni... (testo completo)</p>` },
+      { id:5, title:'Cybersecurity: aumento del 300% degli attacchi ransomware', date:'2025-07-15', tag:'Sicurezza',
+        img:'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=1200&auto=format&fit=crop&crop=top',
+        content:`<p>Gli attacchi informatici sono in forte crescita... (testo completo)</p>` },
+      { id:6, title:'Le migliori app open-source del 2025', date:'2025-06-05', tag:'Open Source',
+        img:'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop&crop=top',
+        content:`<p>L'ecosistema open-source offre strumenti sempre più potenti... (testo completo)</p>` }
+    ];
+
+    const art = articles.find(a => a.id === id);
+    const box = document.getElementById('article');
+
+    if(!art){
+      box.innerHTML = '<h2>Articolo non trovato</h2>';
+    } else {
+      box.innerHTML = `
+        <span class="tag">${art.tag}</span>
+        <h1>${art.title}</h1>
+        <div class="meta">${new Date(art.date).toLocaleDateString('it-IT')}</div>
+        <img src="${art.img}" alt="${art.title}">
+        ${art.content}
+      `;
+    }
+  </script>
+</body>
+</html>
